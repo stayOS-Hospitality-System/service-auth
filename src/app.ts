@@ -92,6 +92,8 @@ app.use((req: Request, res: Response) => {
 
 // Error handler
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  void next;
+
   logger.error('Unhandled error', {
     error: err.message,
     stack: err.stack,

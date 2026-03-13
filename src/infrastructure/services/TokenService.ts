@@ -51,7 +51,7 @@ export class TokenService implements ITokenService {
 
   verifyToken(token: string): DecodedTokenDTO {
     try {
-      const decoded = jwt.verify(token, this.jwtSecret) as any;
+      const decoded = jwt.verify(token, this.jwtSecret) as jwt.JwtPayload & DecodedTokenDTO;
       return {
         sub: decoded.sub,
         email: decoded.email,

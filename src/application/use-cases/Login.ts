@@ -20,6 +20,8 @@ export class Login implements UseCase<LoginDTO, Result<TokenResponseDTO>> {
 
   async execute(request: LoginDTO): Promise<Result<TokenResponseDTO>> {
     return this.tracer.executeInSpan('Login.execute', async (span) => {
+      void span;
+
       try {
         const { grant_type, username, password, client_id, client_secret } = request;
 
