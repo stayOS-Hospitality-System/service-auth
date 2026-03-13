@@ -2,7 +2,7 @@ import express, { Application, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
-import { Logger } from '@stayos/shared';
+import { Logger } from '@stayos-hospitality-system/shared';
 import { PostgresUserRepository } from './infrastructure/database/repositories/PostgresUserRepository';
 import { PasswordHasher } from './infrastructure/services/PasswordHasher';
 import { TokenService } from './infrastructure/services/TokenService';

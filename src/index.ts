@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import dotenv from 'dotenv';
 import { app } from './app';
-import { Logger } from '@stayos/shared';
+import { Logger } from '@stayos-hospitality-system/shared';
 
 // Load environment variables
 dotenv.config();

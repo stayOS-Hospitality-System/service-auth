@@ -3,7 +3,7 @@ import { Login } from '../../../application/use-cases/Login';
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { IPasswordHasher } from '../../../application/services/IPasswordHasher';
 import { ITokenService } from '../../../application/services/ITokenService';
-import { Logger } from '@stayos/shared';
+import { Logger } from '@stayos-hospitality-system/shared';
 
 export class AuthController {
   private logger: Logger;

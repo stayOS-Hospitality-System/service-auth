@@ -2,15 +2,15 @@
 
 ## Objective
 
-Replace the current local `@stayos/shared` coupling in `service-auth` with a published/shared package workflow after repository extraction.
+Replace the current local `@stayos/shared` coupling in `service-auth` with the published package `@stayos-hospitality-system/shared` after repository extraction.
 
 ## Current Coupling Snapshot
 
 `services/auth-service` is currently coupled to `services/shared` in four places:
 
-1. `package.json` uses `"@stayos/shared": "file:../shared"`
-2. `tsconfig.json` maps `@stayos/shared` to `../shared/src`
-3. `jest.config.js` maps `@stayos/shared` to `../shared/src`
+1. `package.json` used `"@stayos/shared": "file:../shared"`
+2. `tsconfig.json` mapped `@stayos/shared` to `../shared/src`
+3. `jest.config.js` mapped `@stayos/shared` to `../shared/src`
 4. `Dockerfile` copies `services/shared` into the build context
 
 ## Current Shared API Actually Used by Auth Service
@@ -31,7 +31,7 @@ This is the minimum compatibility surface that must remain stable for the first 
 
 After extraction, `service-auth` should:
 
-- depend on a published version of `@stayos/shared`
+- depend on a published version of `@stayos-hospitality-system/shared`
 - build without local filesystem references to sibling repositories
 - test without Jest path remapping to monorepo-relative source
 - use a normal service-local Docker build that does not copy `services/shared`
@@ -45,7 +45,7 @@ After extraction, `service-auth` should:
 3. keep the exported symbols above intact for the first publish
 4. choose the package registry for the organization
    - recommended: GitHub Packages under `stayOS-Hospitality-System`
-5. publish an initial version of `@stayos/shared`
+5. publish an initial version of `@stayos-hospitality-system/shared`
 
 Do not broaden the shared API during extraction unless a concrete service requires it.
 
@@ -79,7 +79,7 @@ Run at minimum:
 
 If the package registry requires authentication, validate the same flow in CI before declaring the service independently extractable.
 
-## Suggested First Publish Rules for `@stayos/shared`
+## Suggested First Publish Rules for `@stayos-hospitality-system/shared`
 
 For the first decoupled release, keep the package narrow and predictable:
 
@@ -99,7 +99,7 @@ For the first decoupled release, keep the package narrow and predictable:
 
 After `service-auth` is split, the first focused PR in that new repository should be:
 
-1. switch `@stayos/shared` to the published package version
+1. switch to `@stayos-hospitality-system/shared`
 2. remove local path mappings
 3. simplify the Dockerfile
 4. rerun build/lint/test validation

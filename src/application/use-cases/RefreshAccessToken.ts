@@ -1,4 +1,4 @@
-import { UseCase, Result, Logger, Tracer } from '@stayos/shared';
+import { UseCase, Result, Logger, Tracer } from '@stayos-hospitality-system/shared';
 import { IUserRepository } from '../../domain/repositories/IUserRepository';
 import { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository';
 import { ITokenService } from '../services/ITokenService';

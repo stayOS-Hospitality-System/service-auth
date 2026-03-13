@@ -32,4 +32,4 @@
 
 ## Transition note
 
-Until the repository split is complete, this service still consumes `@stayos/shared` from a local file dependency.
+This service should consume `@stayos-hospitality-system/shared` from GitHub Packages rather than a monorepo-local file dependency.

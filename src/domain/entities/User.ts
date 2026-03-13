@@ -1,4 +1,4 @@
-import { AggregateRoot } from '@stayos/shared';
+import { AggregateRoot } from '@stayos-hospitality-system/shared';
 
 export enum UserRole {
   ADMIN = 'admin',

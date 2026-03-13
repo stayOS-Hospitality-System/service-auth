@@ -1,4 +1,4 @@
-import { UseCase, Result, Logger, Tracer } from '@stayos/shared';
+import { UseCase, Result, Logger, Tracer } from '@stayos-hospitality-system/shared';
 import { IUserRepository } from '../../domain/repositories/IUserRepository';
 import { v4 as uuidv4 } from 'uuid';
 

@@ -1,21 +1,26 @@
-# Transition-state Dockerfile for auth-service.
-# Build from repository root until @stayos/shared is published/extracted:
-# docker build -f services/auth-service/Dockerfile .
+# Standalone-oriented Dockerfile for auth-service.
+# Build from services/auth-service or the extracted service-auth repository:
+# docker build -f Dockerfile .
 
 FROM node:20-alpine AS build
 
 RUN apk update && apk upgrade && apk add --no-cache dumb-init
 
-WORKDIR /workspace/services/auth-service
+ARG NODE_AUTH_TOKEN
 
-COPY services/shared /workspace/services/shared
-COPY services/auth-service/package*.json ./
-COPY services/auth-service/tsconfig.json ./
+WORKDIR /workspace
 
-RUN npm ci
+COPY package*.json ./
+COPY .npmrc ./
+COPY tsconfig.json ./
 
-COPY services/auth-service/src ./src
-COPY services/auth-service/migrations ./migrations
+RUN if [ -n "$NODE_AUTH_TOKEN" ]; then \
+      printf "//npm.pkg.github.com/:_authToken=%s\n" "$NODE_AUTH_TOKEN" >> .npmrc; \
+    fi \
+    && npm ci
+
+COPY src ./src
+COPY migrations ./migrations
 
 RUN npm run build && npm prune --omit=dev
 
@@ -26,10 +31,10 @@ RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001 -G nodejs
 
 WORKDIR /app
 
-COPY --from=build /workspace/services/auth-service/node_modules ./node_modules
-COPY --from=build /workspace/services/auth-service/dist ./dist
-COPY --from=build /workspace/services/auth-service/package*.json ./
-COPY --from=build /workspace/services/auth-service/migrations ./migrations
+COPY --from=build /workspace/node_modules ./node_modules
+COPY --from=build /workspace/dist ./dist
+COPY --from=build /workspace/package*.json ./
+COPY --from=build /workspace/migrations ./migrations
 
 USER nodejs
 

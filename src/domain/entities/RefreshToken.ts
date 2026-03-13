@@ -1,4 +1,4 @@
-import { Entity } from '@stayos/shared';
+import { Entity } from '@stayos-hospitality-system/shared';
 
 export interface RefreshTokenProps {
   userId: string;

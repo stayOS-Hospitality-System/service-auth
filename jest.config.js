@@ -14,9 +14,6 @@ module.exports = {
   ],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'html'],
-  moduleNameMapper: {
-    '@stayos/shared': '<rootDir>/../shared/src',
-  },
   setupFilesAfterEnv: ['<rootDir>/tests/setup.ts'],
 };
 

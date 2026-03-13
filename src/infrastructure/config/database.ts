@@ -1,5 +1,5 @@
 import { Pool } from 'pg';
-import { Logger } from '@stayos/shared';
+import { Logger } from '@stayos-hospitality-system/shared';
 
 const logger = new Logger('Database');
 

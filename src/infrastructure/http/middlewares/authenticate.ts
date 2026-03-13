@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ITokenService } from '../../../application/services/ITokenService';
-import { Logger } from '@stayos/shared';
+import { Logger } from '@stayos-hospitality-system/shared';
 
 const logger = new Logger('AuthMiddleware');
 

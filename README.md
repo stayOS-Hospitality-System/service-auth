@@ -17,7 +17,7 @@ The auth service currently owns:
 - migrations exist in `migrations/`
 - test folders exist, but the required test pyramid is still incomplete
 - contracts are not yet fully sliced out of the platform OpenAPI source
-- the service still depends on `@stayos/shared` via `file:../shared`
+- the service is being moved to the published package `@stayos-hospitality-system/shared`
 
 ## Local Commands
 
@@ -29,7 +29,7 @@ The auth service currently owns:
 
 ## Transition Constraint
 
-Before this service becomes a fully independent repository, replace the local `file:../shared` dependency with a published/shared package from `platform-shared-libs`.
+This service now targets the published/shared package from `platform-shared-libs` instead of a monorepo-local sibling dependency.
 
 See `docs/SHARED_LIBRARY_DECOUPLING_PLAN.md` for the exact transition sequence.
 

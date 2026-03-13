@@ -1,4 +1,4 @@
-import { ValueObject } from '@stayos/shared';
+import { ValueObject } from '@stayos-hospitality-system/shared';
 
 export interface TokenProps {
   accessToken: string;
